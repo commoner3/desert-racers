@@ -1,0 +1,172 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  background: #1a120b;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: #fff;
+}
+
+#game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #c2a26b;
+}
+
+/* HUD */
+#hud {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px #000;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#nitro-bar {
+  width: 100px;
+  height: 12px;
+  background: #333;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#nitro-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #ff9900, #ff3300);
+  transition: width 0.1s;
+}
+
+/* Touch Controls */
+#controls {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  z-index: 20;
+}
+
+.control-btn {
+  width: 60px;
+  height: 60px;
+  background: rgba(0,0,0,0.5);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+  opacity: 0.7;
+}
+
+.control-btn:active,
+.control-btn.active {
+  background: rgba(255,150,0,0.7);
+  opacity: 1;
+}
+
+.nitro {
+  background: rgba(255,100,0,0.6);
+}
+
+/* Screens / Menus */
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(20,10,5,0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  z-index: 50;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+h1 {
+  font-size: 42px;
+  color: #ffaa00;
+  text-shadow: 0 0 15px #ff6600;
+  letter-spacing: 3px;
+}
+
+h2 {
+  font-size: 28px;
+  color: #ffcc66;
+}
+
+button {
+  padding: 14px 40px;
+  font-size: 18px;
+  background: linear-gradient(180deg, #ff9900, #cc6600);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  min-width: 180px;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+#car-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  max-width: 90%;
+}
+
+.car-card {
+  background: #2a1a0a;
+  border: 2px solid #aa7733;
+  border-radius: 10px;
+  padding: 12px;
+  width: 120px;
+  text-align: center;
+}
+
+.car-card.selected {
+  border-color: #ffaa00;
+  box-shadow: 0 0 12px #ffaa00;
+}
+
+.car-card button {
+  margin-top: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+  min-width: auto;
+}
